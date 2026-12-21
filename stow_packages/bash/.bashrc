@@ -8,5 +8,6 @@ if [[ $- == *i* ]]; then
 fi
 
 alias lg="lazygit"
+alias ld="lazydocker"
 alias ls="eza"
 alias vactivate="source venv/bin/activate"
