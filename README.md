@@ -1,11 +1,11 @@
 # Dotfiles
 
-![ascii logo image](/assets/my_arch_linux_setup_ascii_image.png)
+![ascii logo image](./assets/my_arch_linux_setup_ascii_image.png)
 
 ## Context
 
 I've been distro-hopping ever since I started using Linux. I experimented with different distributions, desktop environments, window managers, and increasingly elaborate ways of ricing and managing my system (usually after deciding that I had finally found the perfect setup).
-Over time, I settled into a workflow centered around Neovim, the terminal, and keyboard-driven tools. I also become somewhat obsessed with declarative dotfiles management and making my systems reproducible. Yes, I tried NixOS, too.
+Over time, I settled into a workflow centered around Neovim, the terminal, and keyboard-driven tools. I also became somewhat obsessed with declarative dotfiles management and making my systems reproducible. Yes, I tried NixOS, too.
 These experiments taught me what I'm actually looking for in a computer, what's practical, and what isn't for me. This repository contains my current setup, preserved and shared for future reference. It will probably change again, or may have changed already.
 
 ## Contents
