@@ -42,6 +42,7 @@ Run `bash ~/dotfiles/entry.sh` at any time to do either again, update the system
 - [KDE Plasma Settings](/guides/kde_plasma/README.md)
 - [Switch Grub Theme](./guides/grub/README.md)
 - [Bluetooth](./guides/bluetooth/README.md)
+- [Default Apps](./guides/default_apps/README.md)
 - [MongoDB Compass Credential Fix](./guides/mongodb_compass_credentials_fix/README.md)
 
 ## Links
