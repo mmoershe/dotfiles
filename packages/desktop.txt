@@ -17,3 +17,5 @@ xdg-desktop-portal
 xdg-desktop-portal-gnome
 xdg-desktop-portal-wlr
 libreoffice-fresh
+localsend-bin
+zoom

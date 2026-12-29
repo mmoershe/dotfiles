@@ -8,7 +8,11 @@ dconf load / < ~/dotfiles/guides/gnome_settings/gnome-settings.ini
 
 Probably need to reboot as well.
 
-The enabled extensions require the `gnome-shell-extensions` and `gnome-shell-extension-appindicator` packages (both in `packages/desktop.txt`), plus the `gnome-shell-extension-clipboard-indicator`, `gnome-shell-extension-dash-to-dock`, `gnome-shell-extension-blur-my-shell` and `gnome-shell-extension-bing-wallpaper` AUR packages (in `packages/aur/desktop.txt`).
+The enabled extensions require these packages, which are not part of the package lists:
+
+```bash
+yay -S gnome-shell-extensions gnome-shell-extension-appindicator gnome-shell-extension-clipboard-indicator gnome-shell-extension-dash-to-dock gnome-shell-extension-bing-wallpaper
+```
 
 Daily rotating wallpaper is `gnome-shell-extension-bing-wallpaper` (UUID `BingWallpaper@ineffable-gmail.com`). Do **not** use `gnome-shell-extension-earth-view-wallpaper` (UUID `GoogleEarthWallpaper@neffo.github.com`) — it is abandoned and cannot work on a current GNOME. Its AUR package is pinned to upstream v13 and hasn't been touched since Jan 2022, and upstream's final release (v17, May 2023) still declares `"shell-version": [… "44"]`. GNOME Shell 45 moved extensions to ES modules and dropped the `imports.gi` / `imports.misc.extensionUtils` globals the extension is written against, so it fails the version check (`gnome-extensions info` reports `State: OUT OF DATE`) and would fail to load even with `disable-extension-version-validation` set.
 

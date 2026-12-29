@@ -6,3 +6,4 @@ rocminfo
 clinfo
 lact
 radeontop
+lmstudio-bin

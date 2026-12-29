@@ -6,6 +6,9 @@ bootstrap() {
     source "$SCRIPTS_DIR/update.sh"
     update
 
+    # The two steps below need these, and a fresh install ships neither
+    yay -S --needed --noconfirm gum stow
+
     source "$SCRIPTS_DIR/install_packages.sh"
     install_packages
 

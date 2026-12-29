@@ -16,3 +16,9 @@ lua51
 tectonic
 lazydocker
 zed
+vscodium-bin
+durdraw
+postman-bin
+mongodb-compass-bin
+claude-code
+claude-desktop

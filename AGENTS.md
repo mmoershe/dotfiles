@@ -6,17 +6,15 @@ This file provides guidance to AI coding agents (Claude Code, and any other AGEN
 
 Personal EndeavourOS (Arch-based) dotfiles, distributed across three machines with different package/hardware needs. There is no build/test/lint tooling — this is a collection of shell scripts, GNU Stow packages, and package lists, driven by a single entry point.
 
-## Machine profiles
+## Machines
 
-Three machines, each with its own profile name. The profile is resolved from `$(whoami)`, and on every machine the login username, hostname, and profile name are the same — so `install_packages` normally auto-detects the right profile with no argument.
-
-| Profile       | Machine                          | Role                                       |
+| Hostname      | Machine                          | Role                                       |
 | ------------- | -------------------------------- | ------------------------------------------ |
 | **lothric**   | Main tower PC (powerful AMD GPU) | Gaming and local LLM / general workstation |
 | **rellana**   | Private laptop                   | Private coding and university              |
 | **thiollier** | Work laptop                      | Software development (day job)             |
 
-Which package lists and config each profile actually installs is defined in `install_packages.sh` — treat that script as the source of truth, not this table.
+There are no machine profiles: which package lists and stow packages a machine gets is picked by hand in a `gum` menu. Do not add hostname/username checks to the scripts. The only place that looks at the hostname is `hyprland.lua`, which loads a per-machine monitor layout (`override_<hostname>.lua`).
 
 ## Entry point
 
@@ -48,15 +46,15 @@ First-time setup for a fresh machine, used by the Quickstart one-liner in the ro
 bash scripts/bootstrap.sh
 ```
 
-`bootstrap` sources and runs `update`, `install_packages`, and `stow_packages` in that order. Only stowing shows a menu; packages are installed with no profile argument (the profile is auto-detected from `$(whoami)`). Special installs are not part of it. If the set of steps a fresh machine needs changes, update this script rather than only `entry.sh`.
+`bootstrap` runs `update`, installs `gum` and `stow` (needed by the menus and by stowing), then runs `install_packages` and `stow_packages`, which each show their menu. Special installs are not part of it. If the set of steps a fresh machine needs changes, update this script rather than only `entry.sh`.
 
 ## Package system (`packages/`)
 
-Package lists are plain newline-separated `.txt` files (comments with `#` and empty lines are skipped), split by category: `core.txt`, `code.txt`, `hyprland.txt`, `desktop.txt`, `games.txt`, plus optional per-machine files named after the profile (currently only `lothric.txt`) for machine-specific pacman packages. `packages/aur/` uses the same naming for AUR (yay) packages, but only contains the lists that are actually needed (currently `code.txt`, `desktop.txt`, `games.txt`, `lothric.txt`, `thiollier.txt`).
+Package lists are plain newline-separated `.txt` files (comments with `#` and empty lines are skipped), named after their purpose: `core`, `code`, `desktop`, `hyprland`, `games`, `amd_gpu` (GPU tools, ROCm, local LLMs) and `work`. Name new lists by purpose too, not after a machine.
 
-`scripts/install_packages.sh` hardcodes which of these files get installed and in what order — it is **not** auto-discovered from the directory contents. The lists shared by all profiles (`core`, `code`, `hyprland`, `desktop`, plus the AUR `code` and `desktop`) are installed unconditionally; the remaining lists sit in per-profile blocks (`lothric`/`thiollier`). When adding a package list file, you must also wire it into `install_packages()`, either as a shared list or in the matching profile block. Profile defaults to `$(whoami)`, so a machine's hostname/username is expected to match one of the three profile names; an unknown profile is not an error — it prints a warning and installs only the shared lists.
+`scripts/install_packages.sh` shows every `packages/*.txt` file in a multi-select menu (only `core` is preselected) and installs the chosen lists. Lists are auto-discovered, so adding one only means adding a file.
 
-Prefer official repo (pacman) packages over AUR ones: before adding a package to `packages/aur/`, check whether it exists in the official repos (`pacman -Si <pkg>`) and if so, put it in the matching `packages/*.txt` list instead. Only use `packages/aur/` for packages that are not available in the official repos.
+Official repo and AUR packages live in the same lists, because `yay` installs both. Lists are installed with one `yay` call each on purpose: a single unknown package name makes `yay` abort the whole call, so this limits the damage to one list. If a package exists both in the official repos and as an AUR variant (e.g. `foo` and `foo-bin`), prefer the official one (check with `pacman -Si <pkg>`).
 
 ## Dotfiles (`stow_packages/`)
 
