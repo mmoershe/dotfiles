@@ -7,4 +7,8 @@ mako
 wofi
 ttf-jetbrains-mono-nerd
 wl-clipboard
-
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+playerctl
+pavucontrol
+rose-pine-hyprcursor

@@ -12,8 +12,6 @@ bluetui
 pipewire
 pipewire-pulse
 wireplumber
-xdg-desktop-portal
-xdg-desktop-portal-wlr
 libreoffice-fresh
 localsend-bin
 zoom
