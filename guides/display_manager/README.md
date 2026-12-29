@@ -15,7 +15,6 @@ Installed by the `kde` package list.
 ```bash
 # Disable the other display managers, for example:
 systemctl disable ly@tty5.service
-systemctl disable gdm.service
 ```
 
 ```bash
@@ -43,7 +42,6 @@ systemctl disable getty@tty5.service
 
 ```bash
 # Disable the other display managers, for example:
-systemctl disable gdm.service
 systemctl disable plasmalogin.service
 ```
 

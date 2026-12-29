@@ -14,7 +14,7 @@ Personal EndeavourOS (Arch-based) dotfiles, distributed across three machines wi
 | **rellana**   | Private laptop                   | Private coding and university              |
 | **thiollier** | Work laptop                      | Software development (day job)             |
 
-Every machine has both Hyprland and KDE Plasma installed and set up: Hyprland is mostly used on the laptops, Plasma on the desktop and as a backup everywhere. Changes must keep both sessions working.
+Every machine has both Hyprland and KDE Plasma installed and set up: Hyprland is mostly used on the laptops, Plasma on the desktop and as a backup everywhere. Changes must keep both sessions working. GNOME is not used; do not add GNOME desktop packages or settings.
 
 There are no machine profiles: which package lists and stow packages a machine gets is picked by hand in a `gum` menu. Do not add hostname/username checks to the scripts. The only place that looks at the hostname is `hyprland.lua`, which loads a per-machine monitor layout (`override_<hostname>.lua`).
 
@@ -64,9 +64,9 @@ Each subdirectory (`bash`, `fastfetch`, `hypr`, `kitty`, `mako`, `waybar`, `wofi
 
 ## Special installs (`scripts/special_installs/`)
 
-One-off installers not tied to the regular package flow (currently Docker setup, cloning a separate `config.nvim` repo into `~/.config/nvim`, loading `guides/gnome_settings/gnome-settings.ini` via `dconf load`, and creating `~/.ssh` with correct permissions, a template config and an optional ed25519 key). New special installs need a script here plus an entry added to the `options` array and if-chain in `scripts/install_specials.sh`.
+One-off installers not tied to the regular package flow (currently Docker setup, cloning a separate `config.nvim` repo into `~/.config/nvim`, and creating `~/.ssh` with correct permissions, a template config and an optional ed25519 key). New special installs need a script here plus an entry added to the `options` array and if-chain in `scripts/install_specials.sh`.
 
 ## Guides (`guides/`)
 
-Each guide is a subdirectory named after its topic (`display_manager`, `grub`, `bluetooth`, `gnome_settings`, `mongodb_compass_credentials_fix`, etc.) containing a `README.md` with manual steps that aren't scripted, plus any files that guide depends on (e.g. `guides/display_manager/blackhole-smooth-240x67.dur`, `guides/gnome_settings/gnome-settings.ini`).
+Each guide is a subdirectory named after its topic (`display_manager`, `grub`, `bluetooth`, `kde_plasma`, `mongodb_compass_credentials_fix`, etc.) containing a `README.md` with manual steps that aren't scripted, plus any files that guide depends on (e.g. `guides/display_manager/blackhole-smooth-240x67.dur`).
 New guides follow this same layout: `guides/<topic>/README.md` (and any supporting files alongside it). These are linked from the root `README.md` — if a new guide is added, add a link there too.

@@ -1,6 +1,5 @@
 ly
 kitty
-nautilus
 brightnessctl
 thunderbird
 discord
@@ -14,7 +13,6 @@ pipewire
 pipewire-pulse
 wireplumber
 xdg-desktop-portal
-xdg-desktop-portal-gnome
 xdg-desktop-portal-wlr
 libreoffice-fresh
 localsend-bin
