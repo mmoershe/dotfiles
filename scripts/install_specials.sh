@@ -8,6 +8,7 @@ special_install() {
         "install docker"
         "install nvim config"
         "setup ssh"
+        "apply theme"
     )
 
     choice=$(gum choose --header="Choose a special install" "${options[@]}")
@@ -33,6 +34,12 @@ special_install() {
         echo "Setting up ~/.ssh..."
         source "$SPECIAL_INSTALL_DIR/setup_ssh.sh"
         setup_ssh
+    fi
+
+    if [[ $choice == "apply theme" ]]; then
+        echo "Applying the global theme..."
+        source "$SPECIAL_INSTALL_DIR/apply_theme.sh"
+        apply_theme
     fi
 }
 

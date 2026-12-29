@@ -64,9 +64,11 @@ Each subdirectory (`bash`, `fastfetch`, `hypr`, `kitty`, `mako`, `mimeapps`, `wa
 
 `mimeapps` declares the default apps. `hyprland-mimeapps.list` is the real file and `kde-mimeapps.list` a symlink to it, so both sessions open files with the same apps. These per-desktop files take priority over `~/.config/mimeapps.list`, which is deliberately not tracked because apps write machine-specific entries to it. To change a default for a listed type, edit the file in the repo; the Plasma settings and `xdg-mime default` have no effect on it.
 
+The look of Qt/KDE apps comes from the Plasma global theme in both sessions: `scripts/special_installs/apply_theme.sh` declares which one, and `hyprland.lua` sets `QT_QPA_PLATFORMTHEME=kde` and adds `~/.config/kdedefaults` to `XDG_CONFIG_DIRS` so that Hyprland uses it too. `~/.config/kdeglobals` and `~/.config/gtk-*` are deliberately not tracked, because Plasma and `kded6` rewrite them.
+
 ## Special installs (`scripts/special_installs/`)
 
-One-off installers not tied to the regular package flow (currently Docker setup, cloning a separate `config.nvim` repo into `~/.config/nvim`, and creating `~/.ssh` with correct permissions, a template config and an optional ed25519 key). New special installs need a script here plus an entry added to the `options` array and if-chain in `scripts/install_specials.sh`.
+One-off installers not tied to the regular package flow (currently Docker setup, cloning a separate `config.nvim` repo into `~/.config/nvim`, creating `~/.ssh` with correct permissions, a template config and an optional ed25519 key, and applying the Plasma global theme). New special installs need a script here plus an entry added to the `options` array and if-chain in `scripts/install_specials.sh`.
 
 ## Guides (`guides/`)
 
