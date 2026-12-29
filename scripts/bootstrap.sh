@@ -9,8 +9,8 @@ bootstrap() {
     source "$SCRIPTS_DIR/install_packages.sh"
     install_packages
 
-    source "$SCRIPTS_DIR/stow_all.sh"
-    stow_all
+    source "$SCRIPTS_DIR/stow_packages.sh"
+    stow_packages
 }
 
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then

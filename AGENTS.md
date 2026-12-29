@@ -31,7 +31,7 @@ This shows a `gum choose` menu with five actions, each backed by a script in `sc
 | update           | `scripts/update.sh`           | `update`           |
 | maintenance      | `scripts/maintenance.sh`      | `maintenance`      |
 | install packages | `scripts/install_packages.sh` | `install_packages` |
-| stow all         | `scripts/stow_all.sh`         | `stow_all`         |
+| stow packages    | `scripts/stow_packages.sh`    | `stow_packages`    |
 | special install  | `scripts/install_specials.sh` | `special_install`  |
 
 `update` runs `yay -Syu --noconfirm`, which updates both official repo and AUR packages.
@@ -42,13 +42,13 @@ All scripts are meant to be sourced (they guard `main`-style execution with `if 
 
 ### Bootstrap (`scripts/bootstrap.sh`)
 
-Non-interactive first-time setup for a fresh machine, used by the Quickstart one-liner in the root `README.md`:
+First-time setup for a fresh machine, used by the Quickstart one-liner in the root `README.md`:
 
 ```bash
 bash scripts/bootstrap.sh
 ```
 
-`bootstrap` sources and runs `update`, `install_packages`, and `stow_all` in that order, with no menu and no profile argument (the profile is auto-detected from `$(whoami)`). Special installs are not part of it. If the set of steps a fresh machine needs changes, update this script rather than only `entry.sh`.
+`bootstrap` sources and runs `update`, `install_packages`, and `stow_packages` in that order. Only stowing shows a menu; packages are installed with no profile argument (the profile is auto-detected from `$(whoami)`). Special installs are not part of it. If the set of steps a fresh machine needs changes, update this script rather than only `entry.sh`.
 
 ## Package system (`packages/`)
 
@@ -60,7 +60,7 @@ Prefer official repo (pacman) packages over AUR ones: before adding a package to
 
 ## Dotfiles (`stow_packages/`)
 
-Each subdirectory (`bash`, `fastfetch`, `hypr`, `kitty`, `mako`, `waybar`, `wofi`, `wallpapers`, `zed`) is a GNU Stow package mirroring `$HOME`'s layout. `stow_all()` runs `stow --target ~ */` from inside `stow_packages/`, symlinking all packages at once — there's no per-machine selection here, all stow packages apply to all machines. Before stowing, a pre-existing regular (non-symlink) `~/.bashrc` is moved to `~/.bashrc.bak`, since a fresh install ships one and a single conflict makes stow abort every package.
+Each subdirectory (`bash`, `fastfetch`, `hypr`, `kitty`, `mako`, `waybar`, `wofi`, `wallpapers`, `zed`) is a GNU Stow package mirroring `$HOME`'s layout. `stow_packages()` (in `scripts/stow_packages.sh`) shows them all in a multi-select menu (everything preselected, auto-discovered) and symlinks the chosen ones into `~`. Unticked packages are left alone, not unstowed; remove one with `stow -D --dir stow_packages --target ~ <package>`. Before stowing `bash`, a pre-existing regular (non-symlink) `~/.bashrc` is moved to `~/.bashrc.bak`, since a fresh install ships one and a single conflict makes stow abort every package.
 
 ## Special installs (`scripts/special_installs/`)
 

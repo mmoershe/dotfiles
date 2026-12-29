@@ -7,7 +7,7 @@ options=(
     "update"
     "maintenance"
     "install packages"
-    "stow all"
+    "stow packages"
     "special install"
 )
 
@@ -33,9 +33,9 @@ if [[ $choice == "install packages" ]]; then
     install_packages
 fi
 
-if [[ $choice == "stow all" ]]; then
-    source "$SCRIPTS_DIR/stow_all.sh"
-    stow_all
+if [[ $choice == "stow packages" ]]; then
+    source "$SCRIPTS_DIR/stow_packages.sh"
+    stow_packages
 fi
 
 if [[ $choice == "special install" ]]; then
