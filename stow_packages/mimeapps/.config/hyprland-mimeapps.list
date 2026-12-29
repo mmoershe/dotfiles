@@ -1,0 +1,143 @@
+# Default apps for Hyprland and KDE Plasma (kde-mimeapps.list is a symlink to this file).
+# Based on KDE's own defaults in /usr/share/applications/kde-mimeapps.list.
+#
+# Entries here beat ~/.config/mimeapps.list, so changing one of these types in the
+# Plasma settings or with xdg-mime has no effect. Change it here instead.
+# Several apps can be separated by ";": the first installed one is used.
+
+[Default Applications]
+
+# Browser
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+text/html=firefox.desktop
+application/xhtml+xml=firefox.desktop
+
+# Mail
+x-scheme-handler/mailto=org.mozilla.Thunderbird.desktop
+x-scheme-handler/mid=org.mozilla.Thunderbird.desktop
+message/rfc822=org.mozilla.Thunderbird.desktop
+
+# File manager
+inode/directory=org.kde.dolphin.desktop
+
+# PDF
+application/pdf=firefox.desktop;org.kde.okular.desktop
+
+# Text editor
+text/plain=org.kde.kate.desktop;org.kde.kwrite.desktop
+text/x-cmake=org.kde.kate.desktop;org.kde.kwrite.desktop
+text/markdown=org.kde.kate.desktop;org.kde.kwrite.desktop
+application/x-docbook+xml=org.kde.kate.desktop;org.kde.kwrite.desktop
+application/json=org.kde.kate.desktop;org.kde.kwrite.desktop
+application/x-yaml=org.kde.kate.desktop;org.kde.kwrite.desktop
+
+# Images
+image/avif=org.kde.gwenview.desktop
+image/gif=org.kde.gwenview.desktop
+image/heif=org.kde.gwenview.desktop
+image/jpeg=org.kde.gwenview.desktop
+image/jxl=org.kde.gwenview.desktop
+image/png=org.kde.gwenview.desktop
+image/svg+xml=org.kde.gwenview.desktop
+image/svg+xml-compressed=org.kde.gwenview.desktop
+image/bmp=org.kde.gwenview.desktop
+image/x-eps=org.kde.gwenview.desktop
+image/x-icns=org.kde.gwenview.desktop
+image/x-ico=org.kde.gwenview.desktop
+image/x-portable-bitmap=org.kde.gwenview.desktop
+image/x-portable-graymap=org.kde.gwenview.desktop
+image/x-portable-pixmap=org.kde.gwenview.desktop
+image/x-xbitmap=org.kde.gwenview.desktop
+image/x-xpixmap=org.kde.gwenview.desktop
+image/tiff=org.kde.gwenview.desktop
+image/x-psd=org.kde.gwenview.desktop
+image/x-webp=org.kde.gwenview.desktop
+image/webp=org.kde.gwenview.desktop
+image/x-tga=org.kde.gwenview.desktop
+application/x-krita=org.kde.krita.desktop;org.kde.gwenview.desktop
+image/x-xcf=org.gimp.GIMP.desktop;org.kde.gwenview.desktop
+
+# Videos
+video/3gp=org.kde.haruna.desktop;mpv.desktop
+video/3gpp=org.kde.haruna.desktop;mpv.desktop
+video/3gpp2=org.kde.haruna.desktop;mpv.desktop
+video/avi=org.kde.haruna.desktop;mpv.desktop
+video/divx=org.kde.haruna.desktop;mpv.desktop
+video/dv=org.kde.haruna.desktop;mpv.desktop
+video/fli=org.kde.haruna.desktop;mpv.desktop
+video/flv=org.kde.haruna.desktop;mpv.desktop
+video/mp2t=org.kde.haruna.desktop;mpv.desktop
+video/mp4=org.kde.haruna.desktop;mpv.desktop
+video/mp4v-es=org.kde.haruna.desktop;mpv.desktop
+video/mpeg=org.kde.haruna.desktop;mpv.desktop
+video/msvideo=org.kde.haruna.desktop;mpv.desktop
+video/ogg=org.kde.haruna.desktop;mpv.desktop
+video/quicktime=org.kde.haruna.desktop;mpv.desktop
+video/vnd.divx=org.kde.haruna.desktop;mpv.desktop
+video/vnd.mpegurl=org.kde.haruna.desktop;mpv.desktop
+video/vnd.rn-realvideo=org.kde.haruna.desktop;mpv.desktop
+video/webm=org.kde.haruna.desktop;mpv.desktop
+video/x-avi=org.kde.haruna.desktop;mpv.desktop
+video/x-flv=org.kde.haruna.desktop;mpv.desktop
+video/x-m4v=org.kde.haruna.desktop;mpv.desktop
+video/x-matroska=org.kde.haruna.desktop;mpv.desktop
+video/x-mpeg2=org.kde.haruna.desktop;mpv.desktop
+video/x-ms-asf=org.kde.haruna.desktop;mpv.desktop
+video/x-msvideo=org.kde.haruna.desktop;mpv.desktop
+video/x-ms-wmv=org.kde.haruna.desktop;mpv.desktop
+video/x-ms-wmx=org.kde.haruna.desktop;mpv.desktop
+video/x-ogm=org.kde.haruna.desktop;mpv.desktop
+video/x-ogm+ogg=org.kde.haruna.desktop;mpv.desktop
+video/x-theora=org.kde.haruna.desktop;mpv.desktop
+video/x-theora+ogg=org.kde.haruna.desktop;mpv.desktop
+application/x-matroska=org.kde.haruna.desktop;mpv.desktop
+video/vnd.avi=org.kde.haruna.desktop;mpv.desktop
+video/AV1=org.kde.haruna.desktop;mpv.desktop
+video/H264=org.kde.haruna.desktop;mpv.desktop
+video/H265=org.kde.haruna.desktop;mpv.desktop
+video/H266=org.kde.haruna.desktop;mpv.desktop
+video/matroska=org.kde.haruna.desktop;mpv.desktop
+video/matroska-3d=org.kde.haruna.desktop;mpv.desktop
+video/MPV=org.kde.haruna.desktop;mpv.desktop
+video/mpeg4-generic=org.kde.haruna.desktop;mpv.desktop
+video/VP8=org.kde.haruna.desktop;mpv.desktop
+video/VP9=org.kde.haruna.desktop;mpv.desktop
+
+# Archives
+application/x-tar=org.kde.ark.desktop
+application/x-compressed-tar=org.kde.ark.desktop
+application/x-bzip-compressed-tar=org.kde.ark.desktop
+application/x-tarz=org.kde.ark.desktop
+application/x-xz-compressed-tar=org.kde.ark.desktop
+application/x-lzma-compressed-tar=org.kde.ark.desktop
+application/x-lzip-compressed-tar=org.kde.ark.desktop
+application/x-tzo=org.kde.ark.desktop
+application/x-lrzip-compressed-tar=org.kde.ark.desktop
+application/x-lz4-compressed-tar=org.kde.ark.desktop
+application/x-zstd-compressed-tar=org.kde.ark.desktop
+application/x-cd-image=org.kde.ark.desktop
+application/x-bcpio=org.kde.ark.desktop
+application/x-cpio=org.kde.ark.desktop
+application/x-cpio-compressed=org.kde.ark.desktop
+application/x-sv4cpio=org.kde.ark.desktop
+application/x-sv4crc=org.kde.ark.desktop
+application/x-source-rpm=org.kde.ark.desktop
+application/vnd.ms-cab-compressed=org.kde.ark.desktop
+application/x-xar=org.kde.ark.desktop
+application/x-iso9660-appimage=org.kde.ark.desktop
+application/x-archive=org.kde.ark.desktop
+application/vnd.rar=org.kde.ark.desktop
+application/x-rar=org.kde.ark.desktop
+application/x-7z-compressed=org.kde.ark.desktop
+application/zip=org.kde.ark.desktop
+application/x-compress=org.kde.ark.desktop
+application/gzip=org.kde.ark.desktop
+application/x-bzip=org.kde.ark.desktop
+application/x-lzma=org.kde.ark.desktop
+application/x-xz=org.kde.ark.desktop
+application/zstd=org.kde.ark.desktop
+application/x-lha=org.kde.ark.desktop
+
+# Phone numbers
+x-scheme-handler/tel=org.kde.kdeconnect.handler.desktop
