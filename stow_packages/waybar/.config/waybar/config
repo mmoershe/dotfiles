@@ -32,7 +32,7 @@
 
     "custom/launcher": {
         "format":"<span size='x-large'></span>",
-        "on-click": "exec nwg-drawer",
+        "on-click": "wofi --show drun",
         "tooltip": false
     },
 
@@ -82,13 +82,13 @@
             "warning": 70,
             "critical": 90,
         },
-        "on-click": "footclient -T waybar_htop -e htop"
+        "on-click": "kitty -T waybar_htop htop"
     },
     
     "memory": {
         "interval": 5,
         "format": " {used:.1f}GiB",
-        "on-click": "footclient -T waybar_htop -e htop", 
+        "on-click": "kitty -T waybar_htop htop", 
         "states": {
             "warning": 70,
             "critical": 90
