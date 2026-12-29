@@ -34,7 +34,7 @@ This shows a `gum choose` menu with five actions, each backed by a script in `sc
 | stow all         | `scripts/stow_all.sh`         | `stow_all`         |
 | special install  | `scripts/install_specials.sh` | `special_install`  |
 
-`update` runs `pacman -Syu` then `yay -Syu`, both with `--noconfirm`.
+`update` runs `yay -Syu --noconfirm`, which updates both official repo and AUR packages.
 
 `maintenance` is the occasional (every few months) housekeeping run. In order, it: ranks the Arch mirrors with `reflector` (German https mirrors) and the EndeavourOS mirrors with `eos-rankmirrors`, calls `update`, removes orphaned packages (pacman asks for confirmation — deliberately no `--noconfirm`), trims the pacman cache with `paccache` and the yay build cache, and finally only reports unmerged `.pacnew`/`.pacsave` files and failed systemd units. It relies on `reflector`, `eos-rankmirrors` and `pacman-contrib`, which EndeavourOS ships by default, so they are not in the package lists.
 

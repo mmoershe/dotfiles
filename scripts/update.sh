@@ -1,7 +1,7 @@
 #!/bin/bash
 
 update() {
-    sudo pacman -Syu --noconfirm
+    # Updates both the official repo and the AUR packages
     yay -Syu --noconfirm
 }
 
