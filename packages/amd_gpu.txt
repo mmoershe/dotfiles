@@ -7,3 +7,5 @@ clinfo
 lact
 radeontop
 lmstudio-bin
+# Steam needs a 32-bit Vulkan driver, without this yay picks the NVIDIA one
+lib32-vulkan-radeon
