@@ -15,9 +15,11 @@ These experiments taught me what I'm actually looking for in a computer, what's 
 | EndeavourOS          | OS / Distribution            | [Link](https://endeavouros.com/)                                                          |
 | Plasma Login Manager | Display Manager              | [Config](/guides/display_manager/README.md)                                               |
 | LY                   | Experimental Display Manager | [Link](https://codeberg.org/fairyglade/ly) \| [Config](/guides/display_manager/README.md) |
-| KDE Plasma           | Main Desktop Environment     | [Link](https://kde.org/plasma-desktop)                                                    |
+| KDE Plasma           | Desktop Environment          | [Link](https://kde.org/plasma-desktop)                                                    |
 | Hyprland             | Window Manager (I know...)   | [Link](https://hypr.land/) \| [Config](./stow_packages/hypr/)                             |
 | Kitty                | Terminal Emulator            | [Link](https://sw.kovidgoyal.net/kitty/) \| [Config](./stow_packages/kitty/)              |
+
+Every machine has both Hyprland and KDE Plasma installed. I mostly use Hyprland on laptops and KDE Plasma on desktops, with Plasma always there as a backup.
 
 ## Setup
 

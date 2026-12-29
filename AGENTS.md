@@ -14,6 +14,8 @@ Personal EndeavourOS (Arch-based) dotfiles, distributed across three machines wi
 | **rellana**   | Private laptop                   | Private coding and university              |
 | **thiollier** | Work laptop                      | Software development (day job)             |
 
+Every machine has both Hyprland and KDE Plasma installed and set up: Hyprland is mostly used on the laptops, Plasma on the desktop and as a backup everywhere. Changes must keep both sessions working.
+
 There are no machine profiles: which package lists and stow packages a machine gets is picked by hand in a `gum` menu. Do not add hostname/username checks to the scripts. The only place that looks at the hostname is `hyprland.lua`, which loads a per-machine monitor layout (`override_<hostname>.lua`).
 
 ## Entry point
@@ -50,9 +52,9 @@ bash scripts/bootstrap.sh
 
 ## Package system (`packages/`)
 
-Package lists are plain newline-separated `.txt` files (comments with `#` and empty lines are skipped), named after their purpose: `core`, `code`, `desktop`, `hyprland`, `games`, `amd_gpu` (GPU tools, ROCm, local LLMs) and `work`. Name new lists by purpose too, not after a machine.
+Package lists are plain newline-separated `.txt` files (comments with `#` and empty lines are skipped), named after their purpose: `core`, `code`, `desktop` (apps and services used in both sessions), `hyprland`, `kde`, `games`, `amd_gpu` (GPU tools, ROCm, local LLMs) and `work`. Name new lists by purpose too, not after a machine.
 
-`scripts/install_packages.sh` shows every `packages/*.txt` file in a multi-select menu (only `core` is preselected) and installs the chosen lists. Lists are auto-discovered, so adding one only means adding a file.
+`scripts/install_packages.sh` shows every `packages/*.txt` file in a multi-select menu (`core`, `desktop`, `hyprland` and `kde` are preselected, since every machine needs them) and installs the chosen lists. Lists are auto-discovered, so adding one only means adding a file.
 
 Official repo and AUR packages live in the same lists, because `yay` installs both. Lists are installed with one `yay` call each on purpose: a single unknown package name makes `yay` abort the whole call, so this limits the damage to one list. If a package exists both in the official repos and as an AUR variant (e.g. `foo` and `foo-bin`), prefer the official one (check with `pacman -Si <pkg>`).
 

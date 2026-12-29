@@ -10,7 +10,7 @@ install_packages() {
     lists=("${lists[@]%.txt}")
 
     local choices
-    choices=$(gum choose --no-limit --selected="core" --header="Which packages?" "${lists[@]}")
+    choices=$(gum choose --no-limit --selected="core,desktop,hyprland,kde" --header="Which packages?" "${lists[@]}")
 
     [[ -z "$choices" ]] && {
         echo "No packages selected."

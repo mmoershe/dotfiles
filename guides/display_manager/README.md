@@ -10,9 +10,7 @@
 
 ### Setup
 
-```bash
-sudo pacman -S plasma-login-manager
-```
+Installed by the `kde` package list.
 
 ```bash
 # Disable the other display managers, for example:
