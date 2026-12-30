@@ -47,7 +47,7 @@ Run `bash ~/dotfiles/entry.sh` at any time to do either again, update the system
 | [KDE Plasma](https://kde.org/plasma-desktop)                        | Desktop Environment          | [Guide](/guides/kde_plasma/README.md)             |
 | [Hyprland](https://hypr.land/)                                      | Window Manager (I know...)   | [Config](./stow_packages/hypr/)                   |
 | [Waybar](https://github.com/Alexays/Waybar)                         | Status Bar (Hyprland)        | [Config](./stow_packages/waybar/)                 |
-| [Wofi](https://hg.sr.ht/~scoopta/wofi)                              | App Launcher (Hyprland)      | [Config](./stow_packages/wofi/)                   |
+| [Walker](https://github.com/abenz1267/walker)                       | App Launcher (Hyprland)      | [Config](./stow_packages/walker/)                 |
 | [Mako](https://github.com/emersion/mako)                            | Notifications (Hyprland)     | [Config](./stow_packages/mako/)                   |
 | [Kitty](https://sw.kovidgoyal.net/kitty/)                           | Terminal Emulator            | [Config](./stow_packages/kitty/)                  |
 | [Bash](https://www.gnu.org/software/bash/)                          | Shell                        | [Config](./stow_packages/bash/)                   |

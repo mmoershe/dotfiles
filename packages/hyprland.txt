@@ -4,7 +4,6 @@ hyprlock
 hypridle
 waybar
 mako
-wofi
 ttf-jetbrains-mono-nerd
 wl-clipboard
 xdg-desktop-portal-hyprland
@@ -12,3 +11,12 @@ xdg-desktop-portal-gtk
 playerctl
 pavucontrol
 rose-pine-hyprcursor
+
+# App launcher. elephant provides the results and needs one package per source.
+# The providers are Go plugins built against elephant, so do not mix in the -bin variants
+walker
+elephant
+elephant-desktopapplications
+elephant-calc
+elephant-websearch
+elephant-providerlist

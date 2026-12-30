@@ -1,6 +1,6 @@
 Terminal = "kitty"
 FileManager = "dolphin"
-Menu = "wofi --show drun"
+Menu = "walker"
 
 hl.env("HYPRCURSOR_THEME", "rose-pine-hyprcursor")
 -- Without this, KDE apps like Dolphin find no application menu outside of Plasma

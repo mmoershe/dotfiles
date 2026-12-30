@@ -6,6 +6,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("hypridle")
+    -- Walker gets its results from elephant. Started here and not with "elephant service enable",
+    -- because apps launched from Walker inherit its environment and systemd lacks XDG_MENU_PREFIX
+    hl.exec_cmd("elephant")
+    -- Optional, but opens Walker faster
+    hl.exec_cmd("walker --gapplication-service")
 
     hl.exec_cmd("zeditor", { workspace = "1" })
     hl.exec_cmd("claude-desktop", { workspace = "2" })

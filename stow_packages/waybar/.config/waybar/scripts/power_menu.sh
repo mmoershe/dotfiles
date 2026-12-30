@@ -1,20 +1,16 @@
 #!/bin/bash
 
-# Usage: menu <height> <prompt>, entries on stdin.
-# - Fixed height instead of --lines: with --lines, wofi sometimes opens only one entry tall.
-# - No cache: wofi moves frequently picked entries to the top, which would
-#   eventually preselect "Yes" in the confirmation.
-# - The x offset keeps the right border on screen.
+# Usage: menu <prompt>, entries on stdin.
+# Position and size come from the power_menu theme in the walker stow package.
 menu() {
-    wofi --dmenu --location top_right --xoffset -10 --width 240 --height "$1" \
-        --prompt "$2" --no-custom-entry --cache-file /dev/null
+    walker --dmenu --theme power_menu --placeholder "$1" --hideqa
 }
 
-SELECTION="$(printf "󰌾 Lock\n󰤄 Suspend\n󰍃 Log out\n Reboot\n Reboot to UEFI\n󰐥 Shutdown" | menu 250 "Select an option")"
+SELECTION="$(printf "󰌾 Lock\n󰤄 Suspend\n󰍃 Log out\n Reboot\n Reboot to UEFI\n󰐥 Shutdown" | menu "Select an option")"
 
 confirm_action() {
     local action="$1"
-    CONFIRMATION="$(printf "No\nYes" | menu 110 "$action?")"
+    CONFIRMATION="$(printf "No\nYes" | menu "$action?")"
     [[ "$CONFIRMATION" == *"Yes"* ]]
 }
 

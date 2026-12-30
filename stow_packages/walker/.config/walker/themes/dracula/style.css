@@ -1,0 +1,30 @@
+/* The default theme with Dracula colors. Walker does not fall back to the
+ * default style.css by itself, so it has to be imported. */
+@import url("/etc/xdg/walker/themes/default/style.css");
+
+@define-color window_bg_color #282a36;
+@define-color accent_bg_color #bd93f9;
+@define-color theme_fg_color #f8f8f2;
+@define-color error_bg_color #ff5555;
+@define-color error_fg_color #282a36;
+@define-color selection #44475a;
+
+.box-wrapper {
+  border: 1px solid @accent_bg_color;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.search-container,
+.item-box {
+  border-radius: 5px;
+}
+
+.input {
+  background: @selection;
+}
+
+child:selected .item-box,
+row:selected .item-box {
+  background: @selection;
+}

@@ -1,0 +1,6 @@
+# Only what differs from the defaults in /etc/xdg/walker/config.toml, Walker merges both.
+
+theme = "dracula"
+
+# Keep typing into Walker even if the mouse moves to another monitor
+force_keyboard_focus = true
