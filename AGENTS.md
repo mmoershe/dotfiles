@@ -70,7 +70,7 @@ The look of Qt/KDE apps comes from the Plasma global theme in both sessions: `sc
 
 One-off installers not tied to the regular package flow (currently Docker setup, cloning a separate `config.nvim` repo into `~/.config/nvim`, creating `~/.ssh` with correct permissions, a template config and an optional ed25519 key, and applying the Plasma global theme). New special installs need a script here plus an entry added to the `options` array and if-chain in `scripts/install_specials.sh`.
 
-## Guides (`guides/`)
+## Docs (`docs/`)
 
-Each guide is a subdirectory named after its topic (`display_manager`, `grub`, `bluetooth`, `kde_plasma`, `mongodb_compass_credentials_fix`, etc.) containing a `README.md` with manual steps that aren't scripted, plus any files that guide depends on (e.g. `guides/display_manager/blackhole-smooth-240x67.dur`).
-New guides follow this same layout: `guides/<topic>/README.md` (and any supporting files alongside it). These are linked from the root `README.md` — if a new guide is added, add a link there too.
+Each doc is a subdirectory named after its topic (`display_manager`, `grub`, `bluetooth`, `kde_plasma`, `mongodb_compass_credentials_fix`, etc.) containing a `README.md` with manual steps that aren't scripted, plus any files that doc depends on (e.g. `docs/display_manager/blackhole-smooth-240x67.dur`).
+New docs follow this same layout: `docs/<topic>/README.md` (and any supporting files alongside it). Every doc is linked under the "Docs" headline in the root `README.md` — if a new doc is added, add a link there too.

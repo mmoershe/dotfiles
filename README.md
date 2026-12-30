@@ -24,16 +24,16 @@ sudo pacman -Syu && sudo pacman -S --needed git && { [ -d ~/dotfiles ] || git cl
 This updates the system, then lets you pick which [package lists](./packages/) to install and which [dotfiles](./stow_packages/) to link.
 Run `bash ~/dotfiles/entry.sh` at any time to do either again, update the system, or run other setup steps.
 
-### Further Setup
+### Docs
 
-- [Display Manager](./guides/display_manager/README.md)
-- [KDE Plasma Settings](/guides/kde_plasma/README.md)
-- [Switch Grub Theme](./guides/grub/README.md)
-- [Bluetooth](./guides/bluetooth/README.md)
-- [Default Apps](./guides/default_apps/README.md)
-- [Theme](./guides/theme/README.md)
-- [MongoDB Compass Credential Fix](./guides/mongodb_compass_credentials_fix/README.md)
-- [TrackPoint Suspend Fix](./guides/trackpoint_suspend_fix/README.md)
+- [Display Manager](./docs/display_manager/README.md)
+- [Switch Grub Theme](./docs/grub/README.md)
+- [KDE Plasma Settings](/docs/kde_plasma/README.md)
+- [Bluetooth](./docs/bluetooth/README.md)
+- [Default Apps](./docs/default_apps/README.md)
+- [Theme](./docs/theme/README.md)
+- [MongoDB Compass Credential Fix](./docs/mongodb_compass_credentials_fix/README.md)
+- [TrackPoint Suspend Fix](./docs/trackpoint_suspend_fix/README.md)
 
 ## Software
 
@@ -42,9 +42,9 @@ Run `bash ~/dotfiles/entry.sh` at any time to do either again, update the system
 | [EndeavourOS](https://endeavouros.com/)                             | OS / Distribution            | -                                                 |
 | [yay](https://github.com/Jguer/yay)                                 | Package Manager / AUR Helper | [Packages](./packages/)                           |
 | [GNU Stow](https://www.gnu.org/software/stow/)                      | Dotfiles Manager             | [Dotfiles](./stow_packages/)                      |
-| [Plasma Login Manager](https://github.com/KDE/plasma-login-manager) | Display Manager              | [Guide](/guides/display_manager/README.md)        |
-| [Ly](https://codeberg.org/fairyglade/ly)                            | Experimental Display Manager | [Guide](/guides/display_manager/README.md)        |
-| [KDE Plasma](https://kde.org/plasma-desktop)                        | Desktop Environment          | [Guide](/guides/kde_plasma/README.md)             |
+| [Plasma Login Manager](https://github.com/KDE/plasma-login-manager) | Display Manager              | [Docs](/docs/display_manager/README.md)           |
+| [Ly](https://codeberg.org/fairyglade/ly)                            | Experimental Display Manager | [Docs](/docs/display_manager/README.md)           |
+| [KDE Plasma](https://kde.org/plasma-desktop)                        | Desktop Environment          | [Docs](/docs/kde_plasma/README.md)                |
 | [Hyprland](https://hypr.land/)                                      | Window Manager (I know...)   | [Config](./stow_packages/hypr/)                   |
 | [Waybar](https://github.com/Alexays/Waybar)                         | Status Bar (Hyprland)        | [Config](./stow_packages/waybar/)                 |
 | [Walker](https://github.com/abenz1267/walker)                       | App Launcher (Hyprland)      | [Config](./stow_packages/walker/)                 |
