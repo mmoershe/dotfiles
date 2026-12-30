@@ -24,7 +24,7 @@ sudo pacman -Syu && sudo pacman -S --needed git && { [ -d ~/dotfiles ] || git cl
 This updates the system, then lets you pick which [package lists](./packages/) to install and which [dotfiles](./stow_packages/) to link.
 Run `bash ~/dotfiles/entry.sh` at any time to do either again, update the system, or run other setup steps.
 
-### Docs
+### Documentation
 
 - [Display Manager](./docs/display_manager/README.md)
 - [Switch Grub Theme](./docs/grub/README.md)
