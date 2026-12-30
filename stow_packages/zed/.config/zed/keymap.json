@@ -21,6 +21,26 @@
         },
     },
 
+    // ---------- Window navigation ----------
+    {
+        // "screen == normal" leaves the keys to full-screen terminal apps like lazygit
+        "context": "VimControl && !menu || !Editor && !Terminal || Terminal && screen == normal",
+        "bindings": {
+            "ctrl-h": "workspace::ActivatePaneLeft",
+            "ctrl-j": "workspace::ActivatePaneDown",
+            "ctrl-k": "workspace::ActivatePaneUp",
+            "ctrl-l": "workspace::ActivatePaneRight",
+        },
+    },
+    {
+        // Only in normal mode, so that H and L still extend the selection in visual mode
+        "context": "vim_mode == normal && !menu || !Editor && !Terminal",
+        "bindings": {
+            "shift-h": "pane::ActivatePreviousItem",
+            "shift-l": "pane::ActivateNextItem",
+        },
+    },
+
     // ---------- Vim ----------
     {
         "context": "VimControl && !menu",
