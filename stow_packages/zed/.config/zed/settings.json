@@ -110,6 +110,8 @@
         "dockerfile": true,
         "docker-compose": true,
         "lua": true,
+        "toml": true,
+        "xml": true,
     },
     "agent_servers": {
         "claude-acp": {
