@@ -1,0 +1,14 @@
+// Global Zed tasks, available in every project
+//
+// For information on tasks, see the Zed
+// documentation: https://zed.dev/docs/tasks
+[
+    {
+        "label": "lazygit",
+        "command": "lazygit",
+        // Open as a tab in the current pane instead of in the terminal panel
+        "reveal_target": "center",
+        // Close the tab when quitting lazygit, but keep it open if there was an error
+        "hide": "on_success",
+    },
+]

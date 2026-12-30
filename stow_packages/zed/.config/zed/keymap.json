@@ -7,16 +7,22 @@
 // from the command palette.
 [
     {
-        "context": "Workspace",
+        // The second half makes these work without a focused file, e.g. in an empty window
+        "context": "VimControl && !menu || !Editor && !Terminal",
         "bindings": {
-            "space space": "file_finder::Toggle"
-            // "shift shift": "file_finder::Toggle"
-        }
+            "space space": "file_finder::Toggle",
+            "space s g": "pane::DeploySearch",
+            "space b d": "pane::CloseActiveItem",
+            "space t": "workspace::NewCenterTerminal",
+
+            // The lazygit task is defined in tasks.json
+            "space g g": ["task::Spawn", { "task_name": "lazygit" }],
+        },
     },
     {
         "context": "Editor && vim_mode == insert",
         "bindings": {
             // "j k": "vim::NormalBefore"
-        }
-    }
+        },
+    },
 ]
