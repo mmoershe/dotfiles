@@ -33,6 +33,7 @@ Run `bash ~/dotfiles/entry.sh` at any time to do either again, update the system
 - [Default Apps](./guides/default_apps/README.md)
 - [Theme](./guides/theme/README.md)
 - [MongoDB Compass Credential Fix](./guides/mongodb_compass_credentials_fix/README.md)
+- [TrackPoint Suspend Fix](./guides/trackpoint_suspend_fix/README.md)
 
 ## Software
 
