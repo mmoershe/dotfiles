@@ -6,6 +6,7 @@
 // To see the default key bindings run `zed: open default keymap`
 // from the command palette.
 [
+    // ---------- General ----------
     {
         // The second half makes these work without a focused file, e.g. in an empty window
         "context": "VimControl && !menu || !Editor && !Terminal",
@@ -19,10 +20,33 @@
             "space g g": ["task::Spawn", { "task_name": "lazygit" }],
         },
     },
+
+    // ---------- Vim ----------
     {
         "context": "Editor && vim_mode == insert",
         "bindings": {
             // "j k": "vim::NormalBefore"
+        },
+    },
+
+    // ---------- Project panel ----------
+    // "space e" opens and closes the panel. The order of the two blocks matters:
+    // the second one wins while the panel is closed.
+    {
+        // Close the panel
+        "context": "VimControl && !menu || !Editor && !Terminal",
+        "bindings": {
+            "space e": "workspace::ToggleLeftDock",
+        },
+    },
+    {
+        // Open the panel, but keep the focus in the editor
+        "context": "(VimControl && !menu || !Editor && !Terminal) && !(left_dock == ProjectPanel)",
+        "bindings": {
+            "space e": [
+                "action::Sequence",
+                ["project_panel::ToggleFocus", "workspace::FocusCenterPane"],
+            ],
         },
     },
 ]
