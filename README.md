@@ -25,8 +25,8 @@ Every machine has both Hyprland and KDE Plasma installed. I mostly use Hyprland 
 
 ### Quickstart
 
-1. [Download EndeavourOS](https://endeavouros.com/download/)
-2. Install EndeavourOS with the KDE Plasma desktop.
+1. Install [EndeavourOS](https://endeavouros.com/download/) with the KDE Plasma desktop
+2. Complete the **After install tasks** in `eos-welcome`
 3. Run the setup command:
 
 ```bash
