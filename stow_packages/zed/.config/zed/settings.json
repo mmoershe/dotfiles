@@ -7,6 +7,79 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+    "agent": {
+        "button": false,
+        "favorite_models": [],
+        "model_parameters": [],
+    },
+    "collaboration_panel": {
+        "button": false,
+    },
+    "git_panel": {
+        "file_icons": true,
+        "tree_view": true,
+    },
+    "outline_panel": {
+        "button": true,
+    },
+    "tabs": {
+        "show_close_button": "hover",
+        "close_position": "right",
+        "file_icons": true,
+        "git_status": true,
+    },
+    "tab_bar": {
+        "show_tab_bar_buttons": false,
+        "show_nav_history_buttons": false,
+        "show": true,
+    },
+    "title_bar": {
+        "show": "never",
+    },
+    "debugger": {
+        "button": false,
+    },
+    "search": {
+        "button": true,
+    },
+    "edit_predictions": {
+        "button": false,
+    },
+    "diagnostics": {
+        "button": true,
+    },
+    "terminal": {
+        "show_count_badge": true,
+        "dock": "right",
+        "button": true,
+    },
+    "project_panel": {
+        "hide_root": true,
+        "indent_guides": {
+            "show": "always",
+        },
+        "git_status_indicator": true,
+        "folder_indicator": "chevron",
+        "file_icons": true,
+        "dock": "left",
+        "button": true,
+    },
+    "status_bar": {
+        "show_active_file": true,
+        "line_endings_button": false,
+        "cursor_position_button": true,
+        "active_language_button": true,
+        "active_encoding_button": "enabled",
+    },
+    "soft_wrap_indent": "extra_one",
+    "soft_wrap": "editor_width",
+    "vim": {
+        "toggle_relative_line_numbers": true,
+    },
+    "toolbar": {
+        "agent_review": false,
+    },
+    "disable_ai": true,
     "format_on_save": "on",
     "icon_theme": "Catppuccin Latte",
     "ui_font_family": "JetBrainsMono Nerd Font",
@@ -14,7 +87,7 @@
     "telemetry": {
         "diagnostics": false,
         "metrics": false,
-        "anthropic_retention": false
+        "anthropic_retention": false,
     },
     "vim_mode": true,
     "auto_install_extensions": {
@@ -23,18 +96,18 @@
         "git-firefly": true,
         "html": true,
         "dockerfile": true,
-        "docker-compose": true
+        "docker-compose": true,
     },
     "agent_servers": {
         "claude-acp": {
-            "type": "registry"
-        }
+            "type": "registry",
+        },
     },
     "ui_font_size": 16,
     "buffer_font_size": 15,
     "theme": {
         "mode": "system",
         "light": "One Light",
-        "dark": "Dracula"
-    }
+        "dark": "Dracula",
+    },
 }
