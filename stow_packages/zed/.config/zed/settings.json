@@ -83,6 +83,15 @@
     },
     "disable_ai": true,
     "format_on_save": "on",
+    // Zed defaults to 2 for these, which also sets the spacing of the indent guides
+    "languages": {
+        "JSON": {
+            "tab_size": 4,
+        },
+        "JSONC": {
+            "tab_size": 4,
+        },
+    },
     "icon_theme": "Catppuccin Latte",
     "ui_font_family": "JetBrainsMono Nerd Font",
     "buffer_font_family": "JetBrainsMono Nerd Font",
