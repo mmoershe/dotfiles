@@ -23,6 +23,12 @@
 
     // ---------- Vim ----------
     {
+        "context": "VimControl && !menu",
+        "bindings": {
+            "space": null, // Only use space as a prefix, by default it also moves the cursor
+        },
+    },
+    {
         "context": "Editor && vim_mode == insert",
         "bindings": {
             // "j k": "vim::NormalBefore"
