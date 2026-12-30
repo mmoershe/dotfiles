@@ -99,6 +99,7 @@
         "html": true,
         "dockerfile": true,
         "docker-compose": true,
+        "lua": true,
     },
     "agent_servers": {
         "claude-acp": {
