@@ -7,18 +7,6 @@
 I've been distro-hopping ever since I started using Linux. I experimented with different distributions, desktop environments, window managers, and increasingly elaborate ways of ricing and managing my system (usually after deciding that I had finally found the perfect setup).
 Over time, I settled into a workflow centered around Neovim, the terminal, and keyboard-driven tools. I also became somewhat obsessed with declarative dotfiles management and making my systems reproducible. Yes, I tried NixOS, too.
 These experiments taught me what I'm actually looking for in a computer, what's practical, and what isn't for me. This repository contains my current setup, preserved and shared for future reference. It will probably change again, or may have changed already.
-
-## Contents
-
-| Software             | Role                         | Description/Config/Link                                                                   |
-| -------------------- | ---------------------------- | ----------------------------------------------------------------------------------------- |
-| EndeavourOS          | OS / Distribution            | [Link](https://endeavouros.com/)                                                          |
-| Plasma Login Manager | Display Manager              | [Config](/guides/display_manager/README.md)                                               |
-| LY                   | Experimental Display Manager | [Link](https://codeberg.org/fairyglade/ly) \| [Config](/guides/display_manager/README.md) |
-| KDE Plasma           | Desktop Environment          | [Link](https://kde.org/plasma-desktop)                                                    |
-| Hyprland             | Window Manager (I know...)   | [Link](https://hypr.land/) \| [Config](./stow_packages/hypr/)                             |
-| Kitty                | Terminal Emulator            | [Link](https://sw.kovidgoyal.net/kitty/) \| [Config](./stow_packages/kitty/)              |
-
 Every machine has both Hyprland and KDE Plasma installed. I mostly use Hyprland on laptops and KDE Plasma on desktops, with Plasma always there as a backup.
 
 ## Setup
@@ -45,6 +33,33 @@ Run `bash ~/dotfiles/entry.sh` at any time to do either again, update the system
 - [Default Apps](./guides/default_apps/README.md)
 - [Theme](./guides/theme/README.md)
 - [MongoDB Compass Credential Fix](./guides/mongodb_compass_credentials_fix/README.md)
+
+## Software
+
+| Software                                                            | Role                         | Config                                            |
+| ------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------- |
+| [EndeavourOS](https://endeavouros.com/)                             | OS / Distribution            | -                                                 |
+| [yay](https://github.com/Jguer/yay)                                 | Package Manager / AUR Helper | [Packages](./packages/)                           |
+| [GNU Stow](https://www.gnu.org/software/stow/)                      | Dotfiles Manager             | [Dotfiles](./stow_packages/)                      |
+| [Plasma Login Manager](https://github.com/KDE/plasma-login-manager) | Display Manager              | [Guide](/guides/display_manager/README.md)        |
+| [Ly](https://codeberg.org/fairyglade/ly)                            | Experimental Display Manager | [Guide](/guides/display_manager/README.md)        |
+| [KDE Plasma](https://kde.org/plasma-desktop)                        | Desktop Environment          | [Guide](/guides/kde_plasma/README.md)             |
+| [Hyprland](https://hypr.land/)                                      | Window Manager (I know...)   | [Config](./stow_packages/hypr/)                   |
+| [Waybar](https://github.com/Alexays/Waybar)                         | Status Bar (Hyprland)        | [Config](./stow_packages/waybar/)                 |
+| [Wofi](https://hg.sr.ht/~scoopta/wofi)                              | App Launcher (Hyprland)      | [Config](./stow_packages/wofi/)                   |
+| [Mako](https://github.com/emersion/mako)                            | Notifications (Hyprland)     | [Config](./stow_packages/mako/)                   |
+| [Kitty](https://sw.kovidgoyal.net/kitty/)                           | Terminal Emulator            | [Config](./stow_packages/kitty/)                  |
+| [Bash](https://www.gnu.org/software/bash/)                          | Shell                        | [Config](./stow_packages/bash/)                   |
+| [Starship](https://starship.rs/)                                    | Shell Prompt                 | -                                                 |
+| [Fastfetch](https://github.com/fastfetch-cli/fastfetch)             | System Info                  | [Config](./stow_packages/fastfetch/)              |
+| [Neovim](https://neovim.io/)                                        | Main Editor                  | [Config](https://github.com/mmoershe/config.nvim) |
+| [Zed](https://zed.dev/)                                             | GUI Editor                   | [Config](./stow_packages/zed/)                    |
+| [Lazygit](https://github.com/jesseduffield/lazygit)                 | Git TUI                      | -                                                 |
+| [Lazydocker](https://github.com/jesseduffield/lazydocker)           | Docker TUI                   | -                                                 |
+| [Firefox](https://www.firefox.com/)                                 | Browser                      | -                                                 |
+| [Dolphin](https://apps.kde.org/dolphin/)                            | File Manager                 | -                                                 |
+| [Thunderbird](https://www.thunderbird.net/)                         | Mail Client                  | -                                                 |
+| [Bitwarden](https://bitwarden.com/)                                 | Password Manager             | -                                                 |
 
 ## Links
 
