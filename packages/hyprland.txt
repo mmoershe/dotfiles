@@ -2,6 +2,7 @@ hyprland
 awww
 hyprlock
 hypridle
+nwg-displays
 waybar
 mako
 ttf-jetbrains-mono-nerd

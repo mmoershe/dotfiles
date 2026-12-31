@@ -61,6 +61,24 @@ end
 hl.bind(mainMod .. " + 0", hl.dsp.focus({ workspace = "10" }))
 hl.bind(mainMod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = "10" }))
 
+-- Move the current workspace to another monitor. Monitors are counted from top to bottom, then left to right
+local function move_workspace_to_monitor(number)
+	return function()
+		local monitors = hl.get_monitors()
+		table.sort(monitors, function(a, b)
+			if a.y ~= b.y then
+				return a.y < b.y
+			end
+			return a.x < b.x
+		end)
+		if monitors[number] then
+			hl.dispatch(hl.dsp.workspace.move({ monitor = monitors[number].name }))
+		end
+	end
+end
+hl.bind(mainMod .. " + SHIFT + CTRL + 1", move_workspace_to_monitor(1))
+hl.bind(mainMod .. " + SHIFT + CTRL + 2", move_workspace_to_monitor(2))
+
 -- Special workspace
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))

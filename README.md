@@ -31,6 +31,7 @@ Two default wallpapers are included. Drop your own into `~/Pictures/wallpapers` 
 - [Switch Grub Theme](./docs/grub/README.md)
 - [KDE Plasma Settings](/docs/kde_plasma/README.md)
 - [Bluetooth](./docs/bluetooth/README.md)
+- [Monitors](./docs/monitors/README.md)
 - [Default Apps](./docs/default_apps/README.md)
 - [Theme](./docs/theme/README.md)
 - [MongoDB Compass Credential Fix](./docs/mongodb_compass_credentials_fix/README.md)
@@ -50,6 +51,7 @@ Two default wallpapers are included. Drop your own into `~/Pictures/wallpapers` 
 | [Waybar](https://github.com/Alexays/Waybar)                         | Status Bar (Hyprland)        | [Config](./stow_packages/waybar/)                 |
 | [Walker](https://github.com/abenz1267/walker)                       | App Launcher (Hyprland)      | [Config](./stow_packages/walker/)                 |
 | [Mako](https://github.com/emersion/mako)                            | Notifications (Hyprland)     | [Config](./stow_packages/mako/)                   |
+| [nwg-displays](https://github.com/nwg-piotr/nwg-displays)           | Monitor Layout (Hyprland)    | [Docs](./docs/monitors/README.md)                 |
 | [Kitty](https://sw.kovidgoyal.net/kitty/)                           | Terminal Emulator            | [Config](./stow_packages/kitty/)                  |
 | [Bash](https://www.gnu.org/software/bash/)                          | Shell                        | [Config](./stow_packages/bash/)                   |
 | [Starship](https://starship.rs/)                                    | Shell Prompt                 | -                                                 |

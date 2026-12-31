@@ -16,7 +16,7 @@ Personal EndeavourOS (Arch-based) dotfiles, distributed across three machines wi
 
 Every machine has both Hyprland and KDE Plasma installed and set up: Hyprland is mostly used on the laptops, Plasma on the desktop and as a backup everywhere. Changes must keep both sessions working. GNOME is not used; do not add GNOME desktop packages or settings.
 
-There are no machine profiles: which package lists and stow packages a machine gets is picked by hand in a `gum` menu. Do not add hostname/username checks to the scripts. The only place that looks at the hostname is `hyprland.lua`, which loads a per-machine monitor layout (`override_<hostname>.lua`).
+There are no machine profiles: which package lists and stow packages a machine gets is picked by hand in a `gum` menu. Do not add hostname/username checks to the scripts or configs.
 
 ## Entry point
 
@@ -78,6 +78,8 @@ Each subdirectory (`bash`, `fastfetch`, `hypr`, `kitty`, `mako`, `mimeapps`, `wa
 `wallpapers` only holds two default wallpapers, since this repo is public. Personal ones are dropped into `~/Pictures/wallpapers` by hand and must not be committed. `stow_packages()` creates that directory first, so that stow links the single files into it instead of linking the whole directory, which would put personal wallpapers inside the repo.
 
 `mimeapps` declares the default apps. `hyprland-mimeapps.list` is the real file and `kde-mimeapps.list` a symlink to it, so both sessions open files with the same apps. These per-desktop files take priority over `~/.config/mimeapps.list`, which is deliberately not tracked because apps write machine-specific entries to it. To change a default for a listed type, edit the file in the repo; the Plasma settings and `xdg-mime default` have no effect on it.
+
+The Hyprland monitor layout is set up once per machine with `nwg-displays`, which generates `monitors.lua` and `workspaces.lua` (plus unused `.conf` versions) in `~/.config/hypr`. That directory is a symlink into this repo, so the generated files are listed in `.gitignore`. `hyprland.lua` loads them only if they exist, since a fresh install has none, and otherwise falls back to a rule that fits any monitor. Do not put monitor names into the tracked config.
 
 The look of Qt/KDE apps comes from the Plasma global theme in both sessions: `scripts/special_installs/apply_theme.sh` declares which one, and `hyprland.lua` sets `QT_QPA_PLATFORMTHEME=kde` and adds `~/.config/kdedefaults` to `XDG_CONFIG_DIRS` so that Hyprland uses it too. `~/.config/kdeglobals` and `~/.config/gtk-*` are deliberately not tracked, because Plasma and `kded6` rewrite them.
 
