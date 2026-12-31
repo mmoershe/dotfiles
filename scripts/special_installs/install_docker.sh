@@ -1,7 +1,7 @@
 #!/bin/bash
 
 install_docker() {
-    sudo pacman -S docker docker-compose
+    sudo pacman -S --needed docker docker-compose
     systemctl enable --now docker.socket
     sudo usermod -aG docker $USER
     newgrp docker
