@@ -41,7 +41,7 @@ This shows a Walker menu (also on `SUPER + CTRL + Space`) with eight actions, ea
 
 The menu is only meant for Hyprland. In Plasma or without a graphical session, run the scripts directly, e.g. `bash scripts/update.sh`. `install_packages` and `stow_packages` keep their `gum` menus, because Walker has no multi-select and `bootstrap.sh` runs before Walker is installed.
 
-`wallpaper` lists every file in `~/Pictures/wallpapers` (the `wallpapers` stow package), sets the chosen one with `awww` and links it to `~/.local/state/wallpaper`. On login, `autostart.lua` sets that linked wallpaper again. If there is none yet, or its file is gone, it uses the default wallpaper named in `autostart.lua`. The link is per machine and deliberately not tracked. awww's own cache is not enough for this, because awww deletes it with every new version.
+`wallpaper` lists every file in `~/Pictures/wallpapers`, sets the chosen one with `awww` and links it to `~/.local/state/wallpaper`. On login, `autostart.lua` sets that linked wallpaper again. If there is none yet, or its file is gone, it uses the default wallpaper named in `autostart.lua`. The link is per machine and deliberately not tracked. awww's own cache is not enough for this, because awww deletes it with every new version.
 
 `settings` opens the tools for wifi (`nmtui`), bluetooth (`blueman-manager`) and audio (`pavucontrol`), and switches the power profile with `powerprofilesctl`. `nmtui` and `powerprofilesctl` ship with EndeavourOS, so they are not in the package lists.
 
@@ -74,6 +74,8 @@ Official repo and AUR packages live in the same lists, because `yay` installs bo
 ## Dotfiles (`stow_packages/`)
 
 Each subdirectory (`bash`, `fastfetch`, `hypr`, `kitty`, `mako`, `mimeapps`, `walker`, `waybar`, `wallpapers`, `zed`) is a GNU Stow package mirroring `$HOME`'s layout. `stow_packages()` (in `scripts/stow_packages.sh`) shows them all in a multi-select menu (everything preselected, auto-discovered) and symlinks the chosen ones into `~`. Unticked packages are left alone, not unstowed; remove one with `stow -D --dir stow_packages --target ~ <package>`. Before stowing `bash`, a pre-existing regular (non-symlink) `~/.bashrc` is moved to `~/.bashrc.bak`, since a fresh install ships one and a single conflict makes stow abort every package.
+
+`wallpapers` only holds two default wallpapers, since this repo is public. Personal ones are dropped into `~/Pictures/wallpapers` by hand and must not be committed. `stow_packages()` creates that directory first, so that stow links the single files into it instead of linking the whole directory, which would put personal wallpapers inside the repo.
 
 `mimeapps` declares the default apps. `hyprland-mimeapps.list` is the real file and `kde-mimeapps.list` a symlink to it, so both sessions open files with the same apps. These per-desktop files take priority over `~/.config/mimeapps.list`, which is deliberately not tracked because apps write machine-specific entries to it. To change a default for a listed type, edit the file in the repo; the Plasma settings and `xdg-mime default` have no effect on it.
 

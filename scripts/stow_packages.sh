@@ -25,6 +25,10 @@ stow_packages() {
         mv ~/.bashrc ~/.bashrc.bak
     fi
 
+    # If this directory exists, stow links the files in it instead of the whole directory.
+    # That keeps wallpapers added by hand out of the repo
+    mkdir -p ~/Pictures/wallpapers
+
     stow --verbose --dir "$STOW_DIR" --target ~ "${packages[@]}" && echo "Stowed: ${packages[*]}"
 }
 
