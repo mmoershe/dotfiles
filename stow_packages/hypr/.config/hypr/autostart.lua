@@ -3,7 +3,11 @@ hl.on("hyprland.start", function()
     -- Plasma also registers a notification service, so start mako explicitly
     hl.exec_cmd("mako")
     hl.exec_cmd("waybar")
-    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("awww-daemon")
+    -- The wallpaper menu links the last choice to ~/.local/state/wallpaper. Without one, use the default
+    hl.exec_cmd(
+        [[awww img --transition-type none "$(readlink -e ~/.local/state/wallpaper || echo ~/Pictures/wallpapers/arch_linux_glitch.png)"]]
+    )
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("hypridle")
     -- Walker gets its results from elephant. Started here and not with "elephant service enable",

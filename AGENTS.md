@@ -24,7 +24,7 @@ There are no machine profiles: which package lists and stow packages a machine g
 bash entry.sh
 ```
 
-This shows a Walker menu (also on `SUPER + CTRL + Space`) with seven actions, each backed by a script in `scripts/`:
+This shows a Walker menu (also on `SUPER + CTRL + Space`) with eight actions, each backed by a script in `scripts/`:
 
 | Menu choice      | Script                        | Function           |
 | ---------------- | ----------------------------- | ------------------ |
@@ -33,12 +33,15 @@ This shows a Walker menu (also on `SUPER + CTRL + Space`) with seven actions, ea
 | install packages | `scripts/install_packages.sh` | `install_packages` |
 | stow packages    | `scripts/stow_packages.sh`    | `stow_packages`    |
 | special install  | `scripts/install_specials.sh` | `special_install`  |
+| wallpaper        | `scripts/wallpaper.sh`        | `wallpaper`        |
 | settings         | `scripts/settings.sh`         | `settings`         |
 | power            | `scripts/power_menu.sh`       | `power_menu`       |
 
-`scripts/menu.sh` holds the two helpers all menus use: `menu` shows a Walker menu with entries written as `"<icon> <label>"` (Nerd Font icons) and prints the label of the choice, `run_in_terminal` runs a script in a new kitty window, since most scripts need a terminal for sudo or `gum`. `special install`, `settings` and `power` are submenus. Closing one closes the whole menu, there is deliberately no way back to the previous one.
+`scripts/menu.sh` holds the two helpers all menus use: `menu` shows a Walker menu with entries written as `"<icon> <label>"` (Nerd Font icons) and prints the label of the choice, `run_in_terminal` runs a script in a new kitty window, since most scripts need a terminal for sudo or `gum`. `special install`, `wallpaper`, `settings` and `power` are submenus. Closing one closes the whole menu, there is deliberately no way back to the previous one.
 
 The menu is only meant for Hyprland. In Plasma or without a graphical session, run the scripts directly, e.g. `bash scripts/update.sh`. `install_packages` and `stow_packages` keep their `gum` menus, because Walker has no multi-select and `bootstrap.sh` runs before Walker is installed.
+
+`wallpaper` lists every file in `~/Pictures/wallpapers` (the `wallpapers` stow package), sets the chosen one with `awww` and links it to `~/.local/state/wallpaper`. On login, `autostart.lua` sets that linked wallpaper again. If there is none yet, or its file is gone, it uses the default wallpaper named in `autostart.lua`. The link is per machine and deliberately not tracked. awww's own cache is not enough for this, because awww deletes it with every new version.
 
 `settings` opens the tools for wifi (`nmtui`), bluetooth (`blueman-manager`) and audio (`pavucontrol`), and switches the power profile with `powerprofilesctl`. `nmtui` and `powerprofilesctl` ship with EndeavourOS, so they are not in the package lists.
 

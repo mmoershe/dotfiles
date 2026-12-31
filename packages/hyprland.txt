@@ -1,5 +1,5 @@
 hyprland
-hyprpaper
+awww
 hyprlock
 hypridle
 waybar

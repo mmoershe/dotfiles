@@ -22,7 +22,7 @@ sudo pacman -Syu && sudo pacman -S --needed git && { [ -d ~/dotfiles ] || git cl
 ```
 
 This updates the system, then lets you pick which [package lists](./packages/) to install and which [dotfiles](./stow_packages/) to link.
-In Hyprland, press `SUPER + CTRL + Space` or run `bash ~/dotfiles/entry.sh` at any time to open a menu that does either again, updates the system, runs other setup steps, changes settings, or shuts down.
+In Hyprland, press `SUPER + CTRL + Space` or run `bash ~/dotfiles/entry.sh` at any time to open a menu that does either again, updates the system, runs other setup steps, changes the wallpaper or settings, or shuts down.
 
 ### Documentation
 
