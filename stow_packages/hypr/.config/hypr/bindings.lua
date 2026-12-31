@@ -73,6 +73,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(Menu))
+hl.bind(mainMod .. " + CTRL + Space", hl.dsp.exec_cmd("bash ~/dotfiles/entry.sh"))
 
 hl.bind(mainMod .. " + Backspace", hl.dsp.exec_cmd("makoctl dismiss"))
 hl.bind(mainMod .. " + CTRL + Backspace", hl.dsp.exec_cmd("makoctl dismiss --all"))

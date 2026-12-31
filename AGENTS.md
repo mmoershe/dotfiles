@@ -24,7 +24,7 @@ There are no machine profiles: which package lists and stow packages a machine g
 bash entry.sh
 ```
 
-This shows a `gum choose` menu with five actions, each backed by a script in `scripts/`:
+This shows a Walker menu (also on `SUPER + CTRL + Space`) with seven actions, each backed by a script in `scripts/`:
 
 | Menu choice      | Script                        | Function           |
 | ---------------- | ----------------------------- | ------------------ |
@@ -33,6 +33,16 @@ This shows a `gum choose` menu with five actions, each backed by a script in `sc
 | install packages | `scripts/install_packages.sh` | `install_packages` |
 | stow packages    | `scripts/stow_packages.sh`    | `stow_packages`    |
 | special install  | `scripts/install_specials.sh` | `special_install`  |
+| settings         | `scripts/settings.sh`         | `settings`         |
+| power            | `scripts/power_menu.sh`       | `power_menu`       |
+
+`scripts/menu.sh` holds the two helpers all menus use: `menu` shows a Walker menu with entries written as `"<icon> <label>"` (Nerd Font icons) and prints the label of the choice, `run_in_terminal` runs a script in a new kitty window, since most scripts need a terminal for sudo or `gum`. `special install`, `settings` and `power` are submenus. Closing one closes the whole menu, there is deliberately no way back to the previous one.
+
+The menu is only meant for Hyprland. In Plasma or without a graphical session, run the scripts directly, e.g. `bash scripts/update.sh`. `install_packages` and `stow_packages` keep their `gum` menus, because Walker has no multi-select and `bootstrap.sh` runs before Walker is installed.
+
+`settings` opens the tools for wifi (`nmtui`), bluetooth (`blueman-manager`) and audio (`pavucontrol`), and switches the power profile with `powerprofilesctl`. `nmtui` and `powerprofilesctl` ship with EndeavourOS, so they are not in the package lists.
+
+`power` is also what the power button in Waybar opens.
 
 `update` runs `yay -Syu --noconfirm`, which updates both official repo and AUR packages.
 
@@ -68,7 +78,7 @@ The look of Qt/KDE apps comes from the Plasma global theme in both sessions: `sc
 
 ## Special installs (`scripts/special_installs/`)
 
-One-off installers not tied to the regular package flow (currently Docker setup, cloning a separate `config.nvim` repo into `~/.config/nvim`, creating `~/.ssh` with correct permissions, a template config and an optional ed25519 key, and applying the Plasma global theme). New special installs need a script here plus an entry added to the `options` array and if-chain in `scripts/install_specials.sh`.
+One-off installers not tied to the regular package flow (currently Docker setup, cloning a separate `config.nvim` repo into `~/.config/nvim`, creating `~/.ssh` with correct permissions, a template config and an optional ed25519 key, and applying the Plasma global theme). New special installs need a script here plus an entry added to the `options` array and `case` in `scripts/install_specials.sh`.
 
 ## Docs (`docs/`)
 

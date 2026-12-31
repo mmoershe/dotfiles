@@ -3,44 +3,24 @@
 special_install() {
     SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
     SPECIAL_INSTALL_DIR="$SCRIPTS_DIR/special_installs"
+    source "$SCRIPTS_DIR/menu.sh"
 
-    options=(
-        "install docker"
-        "install nvim config"
-        "setup ssh"
-        "apply theme"
+    local options=(
+        "󰡨 install docker"
+        " install nvim config"
+        "󰌆 setup ssh"
+        "󰏘 apply theme"
     )
 
-    choice=$(gum choose --header="Choose a special install" "${options[@]}")
+    local choice
+    choice=$(menu "Choose a special install" "${options[@]}")
 
-    [[ -z "$choice" ]] && {
-        echo "No selection made. Exiting."
-        exit 0
-    }
-
-    if [[ $choice == "install docker" ]]; then
-        echo "Installing Docker..."
-        source "$SPECIAL_INSTALL_DIR/install_docker.sh"
-        install_docker
-    fi
-
-    if [[ $choice == "install nvim config" ]]; then
-        echo "Installing Neovim config..."
-        source "$SPECIAL_INSTALL_DIR/install_nvim_config.sh"
-        install_nvim_config
-    fi
-
-    if [[ $choice == "setup ssh" ]]; then
-        echo "Setting up ~/.ssh..."
-        source "$SPECIAL_INSTALL_DIR/setup_ssh.sh"
-        setup_ssh
-    fi
-
-    if [[ $choice == "apply theme" ]]; then
-        echo "Applying the global theme..."
-        source "$SPECIAL_INSTALL_DIR/apply_theme.sh"
-        apply_theme
-    fi
+    case "$choice" in
+    "install docker") run_in_terminal "$SPECIAL_INSTALL_DIR/install_docker.sh" ;;
+    "install nvim config") run_in_terminal "$SPECIAL_INSTALL_DIR/install_nvim_config.sh" ;;
+    "setup ssh") run_in_terminal "$SPECIAL_INSTALL_DIR/setup_ssh.sh" ;;
+    "apply theme") run_in_terminal "$SPECIAL_INSTALL_DIR/apply_theme.sh" ;;
+    esac
 }
 
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
