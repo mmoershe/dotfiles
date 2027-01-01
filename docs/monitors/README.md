@@ -3,7 +3,7 @@
 The monitor layout is set up once per machine with [nwg-displays](https://github.com/nwg-piotr/nwg-displays).
 Plasma has its own display settings and is not affected.
 
-1. Connect all monitors and start `nwg-displays` in Hyprland
+1. Connect all monitors and open **settings > monitors** in the menu (`SUPER + CTRL + Space`), or run `nwg-displays` in Hyprland
 2. Drag the monitors into place, choose mode and scale, then click **Apply**
 3. Click **Workspaces** to assign workspaces to monitors, then log out and in again
 

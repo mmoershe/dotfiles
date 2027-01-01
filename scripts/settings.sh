@@ -15,6 +15,7 @@ settings() {
         "󰖩 wifi"
         "󰂯 bluetooth"
         "󰕾 audio"
+        "󰍹 monitors"
         "󰓅 power profile"
     )
 
@@ -25,6 +26,7 @@ settings() {
     "wifi") kitty --detach nmtui ;;
     "bluetooth") blueman-manager & ;;
     "audio") pavucontrol & ;;
+    "monitors") nwg-displays & ;;
     "power profile") power_profile ;;
     esac
 }

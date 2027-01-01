@@ -43,7 +43,7 @@ The menu is only meant for Hyprland. In Plasma or without a graphical session, r
 
 `wallpaper` lists every file in `~/Pictures/wallpapers`, sets the chosen one with `awww` and links it to `~/.local/state/wallpaper`. On login, `autostart.lua` sets that linked wallpaper again. If there is none yet, or its file is gone, it uses the default wallpaper named in `autostart.lua`. The link is per machine and deliberately not tracked. awww's own cache is not enough for this, because awww deletes it with every new version.
 
-`settings` opens the tools for wifi (`nmtui`), bluetooth (`blueman-manager`) and audio (`pavucontrol`), and switches the power profile with `powerprofilesctl`. `nmtui` and `powerprofilesctl` ship with EndeavourOS, so they are not in the package lists.
+`settings` opens the tools for wifi (`nmtui`), bluetooth (`blueman-manager`), audio (`pavucontrol`) and the monitor layout (`nwg-displays`), and switches the power profile with `powerprofilesctl`. `nmtui` and `powerprofilesctl` ship with EndeavourOS, so they are not in the package lists.
 
 `power` is also what the power button in Waybar opens.
 
