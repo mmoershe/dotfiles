@@ -27,8 +27,6 @@
         "context": "VimControl && !menu || !Editor && !Terminal || Terminal && screen == normal",
         "bindings": {
             "ctrl-h": "workspace::ActivatePaneLeft",
-            "ctrl-j": "workspace::ActivatePaneDown",
-            "ctrl-k": "workspace::ActivatePaneUp",
             "ctrl-l": "workspace::ActivatePaneRight",
         },
     },
