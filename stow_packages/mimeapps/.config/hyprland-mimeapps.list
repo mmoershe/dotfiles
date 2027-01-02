@@ -13,10 +13,8 @@ x-scheme-handler/https=firefox.desktop
 text/html=firefox.desktop
 application/xhtml+xml=firefox.desktop
 
-# Mail
-x-scheme-handler/mailto=org.mozilla.Thunderbird.desktop
-x-scheme-handler/mid=org.mozilla.Thunderbird.desktop
-message/rfc822=org.mozilla.Thunderbird.desktop
+# Mail (mailto and mid are left out on purpose: Thunderbird only accepts the entry it
+# creates in ~/.config/mimeapps.list and otherwise asks to be the default on every start)
 
 # File manager
 inode/directory=org.kde.dolphin.desktop
